@@ -1,0 +1,122 @@
+[
+  {
+    "claim_id": "CLM-1001",
+    "policy_id": "POL-8821",
+    "claimant_name": "Aarav Sharma",
+    "service_date": "2026-10-12",
+    "amount_inr": 42500.0,
+    "normalized_status": "AWAITING_DOCS",
+    "routing_queue": "DOCS_FOLLOWUP_QUEUE",
+    "triage_reason": "Silver inpatient claim missing discharge summary"
+  },
+  {
+    "claim_id": "CLM-1002",
+    "policy_id": "POL-8821",
+    "claimant_name": "Aarav Sharma",
+    "service_date": "2026-10-12",
+    "amount_inr": 42500.0,
+    "normalized_status": "DUPLICATE",
+    "routing_queue": "DEDUP_ARCHIVE",
+    "triage_reason": "Composite match on (policy_id, claimant_name, service_date, amount_inr)"
+  },
+  {
+    "claim_id": "CLM-1003",
+    "policy_id": "POL-9044",
+    "claimant_name": "Priya Nair",
+    "service_date": "2026-10-14",
+    "amount_inr": 185000.5,
+    "normalized_status": "SENIOR_REVIEW",
+    "routing_queue": "SENIOR_ADJUSTER_QUEUE",
+    "triage_reason": "Claim INR 185,000.50 exceeds hard escalation limit INR 100,000"
+  },
+  {
+    "claim_id": "CLM-1004",
+    "policy_id": null,
+    "claimant_name": "Rohan Verma",
+    "service_date": "2026-10-15",
+    "amount_inr": 9200.0,
+    "normalized_status": "INTAKE_ERROR",
+    "routing_queue": "INTAKE_REMEDIATION",
+    "triage_reason": "Missing or invalid policy_ref (expected POL-XXXX)"
+  },
+  {
+    "claim_id": "CLM-1005",
+    "policy_id": "POL-7712",
+    "claimant_name": "Meera Krishnan",
+    "service_date": "2026-10-16",
+    "amount_inr": 64000.0,
+    "normalized_status": "SIU_HOLD",
+    "routing_queue": "SIU_REVIEW",
+    "triage_reason": "Bronze policy out-of-network / provider mismatch flag"
+  },
+  {
+    "claim_id": "CLM-1006",
+    "policy_id": "POL-9044",
+    "claimant_name": "Priya Nair",
+    "service_date": "2026-10-18",
+    "amount_inr": 12400.0,
+    "normalized_status": "READY_FOR_PAYOUT",
+    "routing_queue": "AUTO_PAYOUT_BATCH",
+    "triage_reason": "Gold claim <= INR 50,000 with valid pre-auth PA-9912"
+  },
+  {
+    "claim_id": "CLM-1007",
+    "policy_id": "POL-8821",
+    "claimant_name": "Vikram Rao",
+    "service_date": "2026-10-19",
+    "amount_inr": 18500.0,
+    "normalized_status": "READY_FOR_PAYOUT",
+    "routing_queue": "AUTO_PAYOUT_BATCH",
+    "triage_reason": "Silver outpatient claim < INR 25,000"
+  },
+  {
+    "claim_id": "CLM-1008",
+    "policy_id": "POL-9044",
+    "claimant_name": "Ananya Iyer",
+    "service_date": "2026-10-20",
+    "amount_inr": 48000.0,
+    "normalized_status": "AWAITING_DOCS",
+    "routing_queue": "DOCS_FOLLOWUP_QUEUE",
+    "triage_reason": "Gold claim missing pre-authorization ID"
+  },
+  {
+    "claim_id": "CLM-1009",
+    "policy_id": "POL-7712",
+    "claimant_name": "Karthik Menon",
+    "service_date": "2026-10-21",
+    "amount_inr": 14200.0,
+    "normalized_status": "READY_FOR_PAYOUT",
+    "routing_queue": "AUTO_PAYOUT_BATCH",
+    "triage_reason": "Bronze in-network claim"
+  },
+  {
+    "claim_id": "CLM-1010",
+    "policy_id": "POL-8821",
+    "claimant_name": "Sneha Kulkarni",
+    "service_date": "2026-10-22",
+    "amount_inr": 31000.0,
+    "normalized_status": "READY_FOR_PAYOUT",
+    "routing_queue": "AUTO_PAYOUT_BATCH",
+    "triage_reason": "Silver inpatient claim with discharge summary attached"
+  },
+  {
+    "claim_id": "CLM-1011",
+    "policy_id": "POL-9044",
+    "claimant_name": "Deepak Joshi",
+    "service_date": "2026-10-23",
+    "amount_inr": 100001.0,
+    "normalized_status": "SENIOR_REVIEW",
+    "routing_queue": "SENIOR_ADJUSTER_QUEUE",
+    "triage_reason": "Claim INR 100,001.00 exceeds hard escalation limit INR 100,000"
+  },
+  {
+    "claim_id": "CLM-1012",
+    "policy_id": "POL-7712",
+    "claimant_name": "Meera Krishnan",
+    "service_date": "2026-10-16",
+    "amount_inr": 64000.0,
+    "normalized_status": "DUPLICATE",
+    "routing_queue": "DEDUP_ARCHIVE",
+    "triage_reason": "Composite match on (policy_id, claimant_name, service_date, amount_inr)"
+  }
+]

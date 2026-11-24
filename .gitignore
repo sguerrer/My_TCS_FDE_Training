@@ -53,3 +53,6 @@ coverage.xml
 # Logs
 *.log
 03_langgraph/RAG/docs/
+# Credenciales
+Docs/SW-AWS-BedRock-Pax-Creds.xlsx
+~$*
