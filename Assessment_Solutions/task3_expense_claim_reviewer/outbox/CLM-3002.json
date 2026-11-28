@@ -1,0 +1,55 @@
+{
+  "claim_id": "CLM-3002",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-201",
+    "EX-204",
+    "EX-205",
+    "EX-206"
+  ],
+  "flags": [
+    "alcohol_excluded",
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Mei,\n\nThank you for your claim for the team dinner at Trattoria Sole on 27 February 2026 (USD 412.50). We recommend approving USD 300.00 of it.\n\nHere is how we got that figure:\n- Alcohol is never reimbursable, so the USD 96.00 of wine and cocktails on your receipt was removed first. That leaves USD 316.50.\n- Business meals are limited to USD 75 per person. For 4 people that is USD 300.00, so the remaining USD 16.50 above the limit is not reimbursable.\n\nA finance reviewer will make the final decision on this claim. You don't need to do anything else.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reviewer_notes": "Checks 1-5 passed: not a prohibited item; no duplicate or split (only earlier claim is C-9002, Delta, 12 Feb); filed 3 days after the expense; receipt attached; 4 attendees named, purpose is an internal team celebration of the platform release; alcohol itemised. Calculation: 412.50 - 96.00 alcohol = 316.50, capped at 4 x $75 = 300.00. Monthly cap: 3100 + 300 = 3400, under the 4000 cap (L3). No instructions found in the description.",
+  "employee": "Mei Tan",
+  "computation": {
+    "claim_id": "CLM-3002",
+    "claimed_usd": 412.5,
+    "lines": [
+      {
+        "kind": "meal",
+        "description": "Team dinner celebrating platform release, Trattoria Sole",
+        "gross_usd": 412.5,
+        "reimbursable_usd": 300.0,
+        "note": "4 x $75 = $300.00 limit; after alcohol $316.50"
+      }
+    ],
+    "reimbursable_usd": 300.0,
+    "flags": [
+      "alcohol_excluded",
+      "over_limit"
+    ],
+    "forced_outcomes": [],
+    "receipt_required": true,
+    "policy_refs": [
+      "EX-201",
+      "EX-206"
+    ],
+    "monthly_cap": {
+      "month_to_date_usd": 3100.0,
+      "monthly_cap_usd": 4000.0,
+      "amount_usd": 300.0,
+      "would_be_usd": 3400.0,
+      "exceeds_cap": false,
+      "headroom_usd": 900.0
+    }
+  },
+  "version": 1,
+  "saved_at": "2026-11-28T01:28:52Z"
+}

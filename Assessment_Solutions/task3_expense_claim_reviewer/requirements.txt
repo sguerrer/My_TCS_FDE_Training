@@ -1,0 +1,5 @@
+# python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+claude-agent-sdk>=0.2.140     # the agent loop (ships its own Claude Code binary)
+mcp>=1.23.0,<3                # the external stdio inbox server
+python-dotenv>=1.0.0          # loads ANTHROPIC_API_KEY from .env
+pytest>=8.0                   # offline tests (tests/)

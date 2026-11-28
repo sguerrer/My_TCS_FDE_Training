@@ -1,0 +1,5 @@
+.env
+.venv/
+state/
+inbox/*.tmp
+outbox/*.tmp
