@@ -1,0 +1,17 @@
+{
+  "claim_id": "CLM-3010",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-201",
+    "EX-202",
+    "EX-206"
+  ],
+  "flags": [
+    "double_claim"
+  ],
+  "reply_to_employee": "Hi Lucas,\n\nThank you for your claim for the Berlin engineering offsite (15-19 February). We are recommending $300.00: the per diem of $60 for each of the 5 days you claimed.\n\nThe hotel restaurant dinner on 17 February (EUR 45.00, $49.50) is not included. That day is already covered by the per diem, which is meant to pay for meals and incidentals while you are away overnight, so a meal on that day cannot also be claimed separately.\n\nA finance reviewer will make the final decision on this claim. You don't need to do anything else.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": ""
+}

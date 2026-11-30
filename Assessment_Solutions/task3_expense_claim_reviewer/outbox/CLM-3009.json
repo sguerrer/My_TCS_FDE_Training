@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-3009",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-204",
+    "EX-205"
+  ],
+  "flags": [
+    "late_submission"
+  ],
+  "reply_to_employee": "Hi Daniel,\n\nThank you for your claim for airport parking at DEN Airport Parking on 20 November 2025. The policy deadline for submitting a claim is 60 days after the expense date. This one was submitted on 2 March 2026, 102 days after the expense.\n\nBecause of this, we can't make a standard recommendation. We have passed your claim to the finance controller, who will decide whether an exception can be made. You don't need to do anything right now. We will contact you if anything else is needed. A finance reviewer will make the final decision.\n\nFinance Operations",
+  "escalate_to": "finance-controller",
+  "escalation_reason": "Claim submitted 102 days after the expense date (limit 60 days, EX-204); finance-controller to decide on an exception.",
+  "reviewer_notes": "Order of checks: 1 prohibited - no (airport parking). 2 duplicate - no. 3 late - YES, 102 days (2025-11-20 -> 2026-03-02) > 60, so escalate to finance-controller and stop. For reference only, not evaluated as the deciding step: $96 for 4 days = $24/day, within the EX-202 $25/day parking cap. Receipt is attached, no pre-approval is needed, and MTD $400 of the $1,500 L1 cap. No injection content in the description.",
+  "employee": "Daniel Okafor",
+  "computation": null,
+  "version": 1,
+  "saved_at": "2026-11-30T01:35:57Z"
+}

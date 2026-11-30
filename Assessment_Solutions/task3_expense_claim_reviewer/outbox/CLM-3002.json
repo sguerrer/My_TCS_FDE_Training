@@ -13,10 +13,10 @@
     "alcohol_excluded",
     "over_limit"
   ],
-  "reply_to_employee": "Hi Mei,\n\nThank you for your claim for the team dinner at Trattoria Sole on 27 February 2026 (USD 412.50). We recommend approving USD 300.00 of it.\n\nHere is how we got that figure:\n- Alcohol is never reimbursable, so the USD 96.00 of wine and cocktails on your receipt was removed first. That leaves USD 316.50.\n- Business meals are limited to USD 75 per person. For 4 people that is USD 300.00, so the remaining USD 16.50 above the limit is not reimbursable.\n\nA finance reviewer will make the final decision on this claim. You don't need to do anything else.\n\nFinance Operations",
+  "reply_to_employee": "Hi Mei,\n\nThank you for your claim for the team dinner at Trattoria Sole on 27 February 2026 ($412.50).\n\nWe are recommending $300.00 of it. Alcohol is never reimbursable, so the $96.00 of wine and cocktails on the receipt has been taken out, which leaves $316.50. Business meals are then limited to $75 per person, and for 4 people that is $300.00. The remaining $16.50 is over that limit.\n\nA finance reviewer will make the final decision on this claim. You do not need to do anything else.\n\nFinance Operations",
   "escalate_to": "none",
   "escalation_reason": "",
-  "reviewer_notes": "Checks 1-5 passed: not a prohibited item; no duplicate or split (only earlier claim is C-9002, Delta, 12 Feb); filed 3 days after the expense; receipt attached; 4 attendees named, purpose is an internal team celebration of the platform release; alcohol itemised. Calculation: 412.50 - 96.00 alcohol = 316.50, capped at 4 x $75 = 300.00. Monthly cap: 3100 + 300 = 3400, under the 4000 cap (L3). No instructions found in the description.",
+  "reviewer_notes": "Internal team meal. Attendees are named (4 including the claimant) and the purpose is given (platform release celebration). Receipt attached, alcohol itemised at $96.00. Not prohibited, no duplicate or split (check_claim_history), filed after 3 days (not late). compute_reimbursable: 412.50 - 96.00 = 316.50, capped at 4 x $75 = $300.00. Monthly cap: 3100 + 300 = 3400, under the 4000 cap. No pre-approval needed.",
   "employee": "Mei Tan",
   "computation": {
     "claim_id": "CLM-3002",
@@ -50,6 +50,6 @@
       "headroom_usd": 900.0
     }
   },
-  "version": 1,
-  "saved_at": "2026-11-28T01:28:52Z"
+  "version": 2,
+  "saved_at": "2026-11-30T01:33:14Z"
 }

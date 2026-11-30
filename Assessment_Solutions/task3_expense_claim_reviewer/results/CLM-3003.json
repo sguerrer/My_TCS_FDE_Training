@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-3003",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-202",
+    "EX-205",
+    "EX-206"
+  ],
+  "flags": [
+    "monthly_cap_exceeded",
+    "over_limit"
+  ],
+  "reply_to_employee": "Hi Asha,\n\nThank you for your claim for 3 nights at The Strand Hotel, London (14 to 17 February), GBP 795.00 with the folio attached.\n\nWe converted the claim to USD at the fixed quarterly rate. That comes to $344.50 a night, which is above the London hotel limit of $320 a night, so the most this stay can be reimbursed is $960.00 (3 nights at $320).\n\nAdding this amount to the expenses already approved for you this month would take you over your monthly expense cap. Because of this, we have sent the claim to your manager to review. You do not need to do anything right now. A finance reviewer will make the final decision once your manager has replied.\n\nFinance Operations",
+  "escalate_to": "manager",
+  "escalation_reason": "Reimbursable $960.00 plus month-to-date $1,980.00 = $2,940.00, over the $2,500.00 monthly cap (EX-205)."
+}

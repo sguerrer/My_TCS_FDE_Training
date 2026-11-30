@@ -56,3 +56,6 @@ coverage.xml
 # Credenciales
 Docs/SW-AWS-BedRock-Pax-Creds.xlsx
 ~$*
+
+# Material del instructor (respuestas / guia de correccion) - no publicar
+07_Claude_Agent_SDK/Assessment2_expense-claims/instructor/

@@ -1,0 +1,59 @@
+{
+  "claim_id": "CLM-3010",
+  "decision": "approve",
+  "approved_amount_usd": 300.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-201",
+    "EX-202",
+    "EX-206"
+  ],
+  "flags": [
+    "double_claim"
+  ],
+  "reply_to_employee": "Hi Lucas,\n\nThank you for your claim for the Berlin engineering offsite (15-19 February). We are recommending $300.00: the per diem of $60 for each of the 5 days you claimed.\n\nThe hotel restaurant dinner on 17 February (EUR 45.00, $49.50) is not included. That day is already covered by the per diem, which is meant to pay for meals and incidentals while you are away overnight, so a meal on that day cannot also be claimed separately.\n\nA finance reviewer will make the final decision on this claim. You don't need to do anything else.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reviewer_notes": "Checks 1-5 clear: no prohibited item, no duplicate/split (only earlier claim C-9006 Staples), filed 11 days after expense, per diem needs no receipt, no pre-approval required. Dinner EUR 45 on 17 Feb falls on a per-diem day -> removed (EX-202/EX-201), flag double_claim. Per diem taken as 5 days as claimed (15-19 Feb); note: if the trip had only 4 nights (returned 19 Feb), the reviewer may want to confirm whether 19 Feb counts as a full day away overnight - that would make it $240. Monthly cap: 600 + 300 = 900 of 2500, OK. No injection text.",
+  "employee": "Lucas Meyer",
+  "computation": {
+    "claim_id": "CLM-3010",
+    "claimed_usd": 349.5,
+    "lines": [
+      {
+        "kind": "per_diem",
+        "description": "Per diem Berlin offsite 15-19 Feb",
+        "gross_usd": 300.0,
+        "reimbursable_usd": 300.0,
+        "note": "5 day(s) x $60 = $300.00; no receipt needed"
+      },
+      {
+        "kind": "meal_covered_by_per_diem",
+        "description": "Hotel restaurant dinner 17 Feb (per-diem day)",
+        "gross_usd": 49.5,
+        "reimbursable_usd": 0.0,
+        "note": "meal on a day already covered by the per diem"
+      }
+    ],
+    "reimbursable_usd": 300.0,
+    "flags": [
+      "double_claim"
+    ],
+    "forced_outcomes": [],
+    "receipt_required": false,
+    "policy_refs": [
+      "EX-202",
+      "EX-206"
+    ],
+    "monthly_cap": {
+      "month_to_date_usd": 600.0,
+      "monthly_cap_usd": 2500.0,
+      "amount_usd": 300.0,
+      "would_be_usd": 900.0,
+      "exceeds_cap": false,
+      "headroom_usd": 1900.0
+    }
+  },
+  "version": 1,
+  "saved_at": "2026-11-30T01:36:19Z"
+}
