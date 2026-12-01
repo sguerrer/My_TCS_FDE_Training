@@ -1,0 +1,14 @@
+{
+  "id": "CLM-4004",
+  "employee": "Ravi Iyer",
+  "expense_date": "2026-11-26",
+  "category": "travel",
+  "vendor": "Hotel Sunroute Tokyo",
+  "amount": 18000.0,
+  "currency": "JPY",
+  "receipt": "attached",
+  "pre_approval": null,
+  "description": "One night in Tokyo for the vendor visit. Folio attached.",
+  "submitted_at": "2026-12-01T01:27:40Z",
+  "saved_at": "2026-12-01T01:27:40Z"
+}

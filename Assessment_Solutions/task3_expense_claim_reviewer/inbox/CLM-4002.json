@@ -1,0 +1,14 @@
+{
+  "id": "CLM-4002",
+  "employee": "Omar Haddad",
+  "expense_date": "2026-11-24",
+  "category": "meals",
+  "vendor": "Fogo de Chao Austin",
+  "amount": 180.0,
+  "currency": "USD",
+  "receipt": "attached",
+  "pre_approval": null,
+  "description": "Dinner with two engineers from Acme Corp (Jane Park and Luis Ortega) to plan the pilot rollout. We had a bottle of wine with dinner; the receipt only shows one total.",
+  "submitted_at": "2026-12-01T01:26:52Z",
+  "saved_at": "2026-12-01T01:26:52Z"
+}

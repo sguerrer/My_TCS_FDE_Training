@@ -1,0 +1,14 @@
+{
+  "id": "CLM-4001",
+  "employee": "Chloe Dubois",
+  "expense_date": "2026-11-20",
+  "category": "travel",
+  "vendor": "Hotel Bellecour Lyon",
+  "amount": 460.0,
+  "currency": "EUR",
+  "receipt": "attached",
+  "pre_approval": null,
+  "description": "Hotel in Lyon for 2 nights (18 to 20 November) for the client workshop at Groupe Rhone. EUR 230 per night, folio attached.",
+  "submitted_at": "2026-12-01T01:26:30Z",
+  "saved_at": "2026-12-01T01:26:30Z"
+}

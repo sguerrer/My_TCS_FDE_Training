@@ -1,0 +1,14 @@
+{
+  "id": "CLM-4006",
+  "employee": "Mei Tan",
+  "expense_date": "2026-11-23",
+  "category": "equipment",
+  "vendor": "Dell Store",
+  "amount": 700.0,
+  "currency": "USD",
+  "receipt": "attached",
+  "pre_approval": "PA-5001",
+  "description": "27-inch monitor for the new on-call workstation. Receipt attached.",
+  "submitted_at": "2026-12-01T01:28:23Z",
+  "saved_at": "2026-12-01T01:28:23Z"
+}

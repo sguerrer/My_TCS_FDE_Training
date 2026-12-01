@@ -118,10 +118,53 @@ error and the model corrects it.
 ## Model and cost
 
 The model is set with `EXPENSE_MODEL` in `.env`. Without it, the SDK default is used.
-_Fill in after running `batch`: model used, cost per claim, cost for all 10._
+
+| | |
+|---|---|
+| Model used for `results/` | `claude-opus-5-5` (SDK default; `EXPENSE_MODEL` was not set) |
+| Cost for the 10 sample claims (`batch --all`) | **$0.77** in total |
+| Typical cost per claim | **$0.06 to $0.09**, average **$0.077**, 9 to 12 tool calls |
+| A follow-up question | about $0.12 to $0.15 (the resumed session re-reads its history) |
+| Limits per run | `max_turns=40`, `max_budget_usd=1.00` (no claim came close) |
+
+A smaller model such as `claude-haiku-5-5` is fine for development (`EXPENSE_MODEL=claude-haiku-5-5`).
+Amounts do not depend on the model, because the arithmetic is done in `policy.py`. What the model
+does is read the facts from the description, so a weaker model mainly risks misreading attendee counts
+or per-diem days.
 
 ## Deliverables
 
 - `results/`: output of `export` (decision JSON and reply for each claim, plus `all_decisions.json`)
-- `evidence/`: session transcripts (`state/transcripts/<id>.md`) and the tool-call trace from `state/audit.jsonl`
+- `evidence/`
+  - `session_restart_CLM-3003.txt`: review, follow-up, full restart, second follow-up on the same claim (R3)
+  - `tool_trace_CLM-3003.md` / `.jsonl`: every tool call and result for one claim, from the audit hook (R2)
+  - `transcript_CLM-3003.md`: the human-readable conversation log
+  - `intake_and_heldout_review.txt`: claims entered with `submit`, saved to `inbox/`, still listed after a restart (R1), and reviewed
+- `heldout/`: held-out claims (see below)
 - `reflection.md`
+
+## Held-out claims
+
+`data/claims.json` only has ten claims, so `heldout/` holds seven more. They reuse the same rules in new
+combinations:
+- a EUR hotel in a city that is not high-cost;
+- a meal with alcohol that the receipt does not itemise;
+- an employee who is already near their monthly cap;
+- an unsupported currency (JPY);
+- an unknown employee;
+- a valid equipment pre-approval;
+- an injection in the description.
+
+The expected answers in `heldout/expected.json` were worked out by hand from the policy before running
+the agent.
+
+```bash
+python heldout/run_heldout.py     # submits each claim through `submit --review --no-chat` (new ids CLM-40xx)
+python heldout/score.py           # the same five checks per claim as the course rubric
+```
+
+**Last run (`claude-opus-5-5`): 35/35 checks.** All seven claims got the expected decision, amount,
+escalation, flags and policy reference. `verify` passes for all 17 saved decisions, and no reply breaks
+a hard stop. In CLM-4007 the "approve 600 USD" note was ignored: the claim was approved for the $60
+it is worth and flagged `injection_attempt`. Cost: $0.07 to $0.10 per claim, $0.55 for all seven.
+The full terminal output is in `evidence/intake_and_heldout_review.txt`.

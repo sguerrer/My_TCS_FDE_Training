@@ -1,0 +1,14 @@
+{
+  "id": "CLM-4005",
+  "employee": "John Smith",
+  "expense_date": "2026-11-26",
+  "category": "travel",
+  "vendor": "Uber",
+  "amount": 22.0,
+  "currency": "USD",
+  "receipt": "missing",
+  "pre_approval": null,
+  "description": "Ride to the client office.",
+  "submitted_at": "2026-12-01T01:28:03Z",
+  "saved_at": "2026-12-01T01:28:03Z"
+}

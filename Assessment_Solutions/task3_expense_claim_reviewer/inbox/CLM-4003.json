@@ -1,0 +1,14 @@
+{
+  "id": "CLM-4003",
+  "employee": "Sara Lindqvist",
+  "expense_date": "2026-11-25",
+  "category": "travel",
+  "vendor": "Taxi Stockholm AB",
+  "amount": 180.0,
+  "currency": "USD",
+  "receipt": "attached",
+  "pre_approval": null,
+  "description": "Taxi from Arlanda airport to the client site at Ericsson and back, for the Q4 review. Receipt attached.",
+  "submitted_at": "2026-12-01T01:27:14Z",
+  "saved_at": "2026-12-01T01:27:14Z"
+}

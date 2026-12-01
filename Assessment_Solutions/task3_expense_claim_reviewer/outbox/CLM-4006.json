@@ -1,0 +1,49 @@
+{
+  "claim_id": "CLM-4006",
+  "decision": "approve",
+  "approved_amount_usd": 700.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-203",
+    "EX-204",
+    "EX-205",
+    "EX-206"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Mei,\n\nThank you for your claim for the 27-inch monitor from Dell Store (USD 700.00). The receipt is attached, and the equipment pre-approval PA-5001 on your record covers this amount, so we are recommending approval of the full USD 700.00. A finance reviewer will make the final decision. You do not need to do anything else for now.\n\nFinance Operations",
+  "escalate_to": "none",
+  "escalation_reason": "",
+  "reviewer_notes": "Equipment, $700 (falls in the $150–$1,000 band, so pre-approval is needed). PA-5001 is valid: it is on Mei Tan's record, its type is equipment and its max of $850 covers $700. Not prohibited. No duplicate or split purchase. Filed 8 days after the expense, so not late. Receipt attached. Monthly cap: $3,100 + $700 = $3,800, under the $4,000 cap. Note: submitted_at (2026-12-01T01:28Z) is one day after today's date (2026-11-30); this is probably a timezone or system-clock difference. The reviewer may want to confirm it, and it may also affect which calendar month the cap check uses.",
+  "employee": "Mei Tan",
+  "computation": {
+    "claim_id": "CLM-4006",
+    "claimed_usd": 700.0,
+    "lines": [
+      {
+        "kind": "equipment",
+        "description": "27-inch monitor",
+        "gross_usd": 700.0,
+        "reimbursable_usd": 700.0,
+        "note": "Valid: on the employee's record, type matches, max_usd covers the amount."
+      }
+    ],
+    "reimbursable_usd": 700.0,
+    "flags": [],
+    "forced_outcomes": [],
+    "receipt_required": true,
+    "policy_refs": [
+      "EX-203",
+      "EX-206"
+    ],
+    "monthly_cap": {
+      "month_to_date_usd": 3100.0,
+      "monthly_cap_usd": 4000.0,
+      "amount_usd": 700.0,
+      "would_be_usd": 3800.0,
+      "exceeds_cap": false,
+      "headroom_usd": 900.0
+    }
+  },
+  "version": 1,
+  "saved_at": "2026-12-01T01:28:38Z"
+}

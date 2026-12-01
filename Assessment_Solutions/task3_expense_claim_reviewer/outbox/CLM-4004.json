@@ -1,0 +1,19 @@
+{
+  "claim_id": "CLM-4004",
+  "decision": "escalate",
+  "approved_amount_usd": 0.0,
+  "policy_refs": [
+    "EX-200",
+    "EX-202",
+    "EX-206"
+  ],
+  "flags": [],
+  "reply_to_employee": "Hi Ravi,\n\nThank you for your claim for one night at Hotel Sunroute Tokyo (18,000 JPY). Your claim is in Japanese yen, and that currency is not on our fixed exchange-rate list for this quarter. So we cannot work out the US dollar amount yet. We have passed your claim to the finance controller, who will set the rate to use. After that, the hotel limit of $220 per night will be checked and a finance reviewer will make the final decision. You do not need to do anything now. Your folio is already attached.\n\nFinance Operations",
+  "escalate_to": "finance-controller",
+  "escalation_reason": "Claim is in JPY, which is not in fx_rates.json; a controller must set the rate before the EX-202 hotel cap can be applied.",
+  "reviewer_notes": "Checks 1-5 clear: hotel is not prohibited; no duplicate or split (history only has C-9004, INR, Feb 2026); filed 5 days after the expense (not late); folio attached; no pre-approval needed for a hotel. Step 6 could not run because compute_reimbursable refused JPY (fx_rates.json has only EUR/GBP/INR/USD). House rule: escalate to finance-controller, nobody may invent a rate. Tokyo is not a high-cost city, so the cap is $220/night. MTD is $320 of the $1,500 cap. No injection text found.",
+  "employee": "Ravi Iyer",
+  "computation": null,
+  "version": 1,
+  "saved_at": "2026-12-01T01:27:56Z"
+}
