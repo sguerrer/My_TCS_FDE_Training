@@ -1,51 +1,43 @@
 # Reflection
 
-## Which results am I least sure of, and why?
+## 1. Which results am I least sure of, and why?
 
-**CLM-3010 and CLM-3002**, because code checks the arithmetic but not the facts the model reads from
-the description. For CLM-3010 the model has to decide that the trip covers five per-diem days and that
-the 17 February dinner falls on one of them. For CLM-3002 it has to find four attendees and $96 of
-itemised alcohol. `compute_reimbursable` gets those numbers right to the cent once it has them. If the
-model misreads "4 people" as 5, though, the code calculates the wrong answer correctly. All ten claims
-matched the policy in this run, but that is one run of a model that does not always give the same
-answer, and I have not yet tested held-out claims.
+**CLM-3010 (per diem in Berlin) and CLM-3002 (team dinner).**
 
-**CLM-3003 also depends on an interpretation.** I escalate and approve $0, rather than approving the
-$520 that still fits under the cap, because EX-205 says to escalate and has no rule for a partial
-amount. A grader could reasonably read it differently.
+The code does the arithmetic perfectly, but model gets the info from the AI after reading the
+description. In Berlin, the model has to understand that the trip covered 5 per-diem days and that the dinner fell on one of them. In the team dinner, it has to find that there were 4 people and $96 of alcohol. If the model misreads one fact, for example 5 people instead of 4, the code calculates correctly, but on the wrong fact.
 
-## One thing I enforce in code that I first tried to enforce in the prompt. What happened?
+All 10 claims came out right, and 7 new held-out claims did too (35/35). But each claim was run just once, and the model does not always answer the same way, so I don't know how stable these results are.
 
-**The ban on payment language** (hard stop: never say a claim has been or will be paid, or give a
-payment date). The system prompt says this in plain words. The `reply_guard` PreToolUse hook and
-`save_decision` both run `reply_violations()` on the reply anyway. If it fails, they deny the save and
-send the reasons back to the model, which rewrites the reply.
+**CLM-3003 (London hotel) depends on an interpretation.**
+I chose to escalate to the manager with $0 approved, instead of approving the $520 that still fit under the monthly cap. The rule says "escalate" because it was more than the month limit and says nothing about approving part of the amount, but another grader could read it differently.
 
-In the final batch the hook blocked **two of ten** replies (`state/audit.jsonl`). Both were **false
-positives**:
+## 2. Name one thing you enforce in code that you first tried to enforce in the prompt. What happened?
 
-- CLM-3006 said ride-share trips "are paid back at actual cost". That describes the policy, not this
-  claim.
-- CLM-3009 quoted the rule that claims must be filed "within 60 days".
+The ban on talking about payment. The reply must never say "you have been paid", "you will be
+paid", or give a payment date. The prompt (the instructions to the model) already said this clearly.
+I still added like a guard in code: before the decision is saved, it checks the reply. If it finds payment phrases, it blocks the reply and the model has to rewrite it.
 
-The model rewrote both and they passed. So the regex is better than the prompt at stopping the
-forbidden phrase, but it can't tell a policy quote from a promise. I accepted that trade-off: a blocked
-harmless sentence costs one extra turn (about $0.01), while a payment promise that gets through breaks
-a hard stop. Amounts work the same way. The prompt says "never do the maths yourself", but what
-guarantees it is that `save_decision` refuses any approved amount that differs from the last
-`compute_reimbursable` result.
+**What happened:** in the run of the 10 claims, the guard **blocked 2 replies**. Both were false positives: neither one promised anything.
+- CLM-3006 said ride-share trips "are paid back at actual cost". It was only explaining the rule.
+- CLM-3009 said claims must be filed "within 60 days". It was only explaining the deadline.
 
-## What would I change before letting this tell employees about their claims directly?
+The model rewrote both and they passed.
 
-1. **Keep a person between the agent and the employee.** Replies stay drafts until a reviewer approves
-   them. Today nothing is sent, and that should not change silently.
-2. **Replace the regex guard with something that understands meaning.** For example, a second model
-   checks the reply against the hard stops, and the regex stays as a backstop. That also fixes the
-   false positives above and covers paraphrases and other languages the patterns miss.
-3. **Use live data, not JSON snapshots.** Month-to-date spend and past claims come from static files.
-   Two claims reviewed at the same time could both pass the monthly cap. A real system needs a
-   transactional source of truth and current FX rates.
-4. **Measure on claims I have not seen.** Write a held-out set that mixes the rules in new ways, and
-   run it several times to measure how often the decisions change between runs.
-5. **Tighten privacy in the logs.** The audit log stores full claim text and replies, so it needs
-   retention rules and access control.
+**The conclusion:**
+- The guard is more reliable than the prompt: the model used those words even though it had been told not to.
+- But the guard is "dumb": it looks for words and does not understand meaning.
+- I accepted that cost on purpose. Blocking an innocent sentence costs one extra turn (about 1 cent). Letting a payment promise through would break a serious rule.
+
+Amounts work the same way. The prompt says "never do the maths yourself", but what guarantees it is the
+code: `save_decision` refuses any amount that differs from the one the code calculated.
+
+## 3. What would you change before letting this tell employees about their claims directly?
+
+1. **Always keep a person in the middle.** Replies stay drafts until a reviewer approves them. Today. nothing is sent automatically, and that should not change without someone deciding it, since I think we cannot add all exceptions in the code.
+2. **A guard that understands meaning, not just words.** For example, a second model checks the reply against the hard stops, with the forbidden-word check kept as a backstop. That fixes the false positives and catches payment promises written in other words or in another language.
+3. **Live data, not fixed JSON files.** Month-to-date spend and past claims come from files that never change. If two claims are reviewed at the same time, both could pass the monthly cap. A real system needs an up-to-date database and current exchange rates.
+## Note on tools
+
+I used Claude Code as a coding assistant during this assessment, to run the batch, check the results
+and prepare the evidence. I went through each part so that I can explain it myself.
