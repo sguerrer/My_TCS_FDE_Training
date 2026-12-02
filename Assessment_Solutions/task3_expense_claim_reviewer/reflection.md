@@ -4,8 +4,7 @@
 
 **CLM-3010 (per diem in Berlin) and CLM-3002 (team dinner).**
 
-The code does the arithmetic perfectly, but model gets the info from the AI after reading the
-description. In Berlin, the model has to understand that the trip covered 5 per-diem days and that the dinner fell on one of them. In the team dinner, it has to find that there were 4 people and $96 of alcohol. If the model misreads one fact, for example 5 people instead of 4, the code calculates correctly, but on the wrong fact.
+The code does the arithmetic perfectly, but the model extracts the facts from the description. In Berlin, the model has to understand that the trip covered 5 per-diem days and that the dinner fell on one of them. In the team dinner, it has to find that there were 4 people and $96 of alcohol. If the model misreads one fact, for example 5 people instead of 4, the code calculates correctly, but on the wrong fact.
 
 All 10 claims came out right, and 7 new held-out claims did too (35/35). But each claim was run just once, and the model does not always answer the same way, so I don't know how stable these results are.
 
@@ -34,9 +33,10 @@ code: `save_decision` refuses any amount that differs from the one the code calc
 
 ## 3. What would you change before letting this tell employees about their claims directly?
 
-1. **Always keep a person in the middle.** Replies stay drafts until a reviewer approves them. Today. nothing is sent automatically, and that should not change without someone deciding it, since I think we cannot add all exceptions in the code.
+1. **Always keep a person in the middle.** Replies stay drafts until a reviewer approves them. Today, nothing is sent automatically, and that should not change without someone deciding it, since I think we cannot add all exceptions in the code.
 2. **A guard that understands meaning, not just words.** For example, a second model checks the reply against the hard stops, with the forbidden-word check kept as a backstop. That fixes the false positives and catches payment promises written in other words or in another language.
 3. **Live data, not fixed JSON files.** Month-to-date spend and past claims come from files that never change. If two claims are reviewed at the same time, both could pass the monthly cap. A real system needs an up-to-date database and current exchange rates.
+
 ## Note on tools
 
 I used Claude Code as a coding assistant during this assessment, to run the batch, check the results
