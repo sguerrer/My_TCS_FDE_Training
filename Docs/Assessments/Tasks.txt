@@ -4,6 +4,11 @@ Instructions on Assessments:
         1. Assessment one: Due 20/11/2026 
             Encore Global || Claude Architecture Program || Vijay Reddy || Online || 3 Nov 2026 – 26 Nov 2026 post test
             https://forms.cloud.microsoft/r/W4WEmGc7Ky
+
+        2. Assessment two: Due 01/12/2026 
+            Post test link:
+            https://forms.cloud.microsoft/r/5LP5v2vUKw 
+            
     2. two coding assessments: training hours 
         1. IT Support Chat Bot 
         2. Agentic AI Solution [?] 
